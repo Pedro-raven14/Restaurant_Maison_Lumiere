@@ -1,0 +1,498 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Cormorant+SC:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap');
+@import "tailwindcss";
+
+/* ============================================
+   BREAKPOINTS
+   --sm  : 480px
+   --md  : 640px
+   --lg  : 768px
+   --xl  : 900px
+   --2xl : 1024px
+   ============================================ */
+
+/* ============================================
+   VARIABLES & RESET
+   ============================================ */
+:root {
+  --color-cream:           #f5f0e8;
+  --color-cream-light:     #faf7f2;
+  --color-forest:          #2d4a3e;
+  --color-forest-dark:     #1e3329;
+  --color-terracotta:      #c8613a;
+  --color-terracotta-dark: #a84e2e;
+  --color-gold:            #b8965a;
+  --color-gold-light:      #d4af7a;
+  --color-dark:            #1a1a1a;
+  --color-charcoal:        #2c2c2c;
+  --color-text-dark:       #1e2a1e;
+  --color-text-muted:      #6b6b5e;
+
+  --font-serif: 'Cormorant Garamond', 'Georgia', serif;
+  --font-sc:    'Cormorant SC', 'Georgia', serif;
+  --font-sans:  'Lato', 'Helvetica Neue', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-cream-light);
+  color: var(--color-text-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============================================
+   TYPOGRAPHY UTILITIES
+   ============================================ */
+.font-serif { font-family: var(--font-serif); }
+.font-sc    { font-family: var(--font-sc); }
+.font-sans  { font-family: var(--font-sans); }
+
+.text-cream        { color: var(--color-cream); }
+.text-cream-light  { color: var(--color-cream-light); }
+.text-forest       { color: var(--color-forest); }
+.text-terracotta   { color: var(--color-terracotta); }
+.text-gold         { color: var(--color-gold); }
+.text-muted        { color: var(--color-text-muted); }
+
+.bg-cream        { background-color: var(--color-cream); }
+.bg-cream-light  { background-color: var(--color-cream-light); }
+.bg-forest       { background-color: var(--color-forest); }
+.bg-forest-dark  { background-color: var(--color-forest-dark); }
+.bg-dark         { background-color: var(--color-dark); }
+.bg-terracotta   { background-color: var(--color-terracotta); }
+
+/* ============================================
+   OVERLINE LABEL
+   ============================================ */
+.label-overline {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+button {
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+.btn-terracotta {
+  background-color: var(--color-terracotta);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.75rem;
+  border: none;
+  transition: background-color 0.25s ease;
+}
+.btn-terracotta:hover {
+  background-color: var(--color-terracotta-dark);
+}
+
+.btn-outline-cream {
+  background-color: transparent;
+  color: var(--color-cream);
+  border: 1px solid var(--color-cream);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.75rem;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.btn-outline-cream:hover {
+  background-color: rgba(255,255,255,0.12);
+}
+
+.btn-outline-forest {
+  background-color: transparent;
+  color: var(--color-cream);
+  border: 1px solid rgba(245,240,232,0.5);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.75rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+.btn-outline-forest:hover {
+  background-color: rgba(255,255,255,0.08);
+  border-color: rgba(245,240,232,0.8);
+}
+
+/* ============================================
+   DIVIDER
+   ============================================ */
+.divider-gold {
+  width: 3rem;
+  height: 1px;
+  background-color: var(--color-gold);
+  display: inline-block;
+}
+
+/* ============================================
+   LIGHTBOX
+   ============================================ */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================
+   FORM INPUTS
+   ============================================ */
+.input-underline {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #ccc4b4;
+  width: 100%;
+  padding: 0.5rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--color-text-dark);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input-underline::placeholder { color: #aaa8a0; }
+.input-underline:focus        { border-color: var(--color-terracotta); }
+
+/* ============================================
+   SECTION PADDING HELPERS
+   ============================================ */
+.section-pad {
+  padding: 6rem 2rem;
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.nav-desktop { display: flex; }
+.nav-burger  { display: none; }
+
+/* ============================================
+   HISTOIRE GRID  (2 cols → 1 col)
+   ============================================ */
+.histoire-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.histoire-img {
+  width: 100%;
+  height: 560px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.histoire-border {
+  position: absolute;
+  bottom: -16px;
+  right: -16px;
+  width: calc(100% - 32px);
+  height: calc(100% - 32px);
+  border: 1.5px solid var(--color-gold);
+  pointer-events: none;
+}
+
+/* ============================================
+   MENU GRID  (2 cols → 1 col)
+   ============================================ */
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.menu-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 2.5rem;
+}
+
+/* ============================================
+   GALERIE  (3 cols → 2 cols → 1 col)
+   ============================================ */
+.galerie-columns {
+  columns: 3;
+  column-gap: 12px;
+}
+
+.galerie-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 3rem;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+/* ============================================
+   RESERVATION GRID  (2 cols → 1 col)
+   ============================================ */
+.resa-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.resa-row-top {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.resa-row-contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.resa-card {
+  background-color: #fff;
+  padding: 2.5rem;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.07);
+}
+
+/* ============================================
+   CONTACT GRID  (2 cols → 1 col)
+   ============================================ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 520px;
+}
+
+.contact-left-pad {
+  padding: 5rem 4rem 5rem 2rem;
+}
+
+.contact-map {
+  overflow: hidden;
+  min-height: 400px;
+}
+
+/* ============================================
+   FOOTER TOP  (2 cols → 1 col)
+   ============================================ */
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(245,240,232,0.08);
+  margin-bottom: 2rem;
+}
+
+/* ============================================
+   RESPONSIVE — tablette large  ≤ 1024px
+   ============================================ */
+@media (max-width: 1024px) {
+  .histoire-grid {
+    gap: 3rem;
+  }
+
+  .resa-grid {
+    gap: 3rem;
+  }
+
+  .contact-left-pad {
+    padding: 4rem 2.5rem 4rem 2rem;
+  }
+}
+
+/* ============================================
+   RESPONSIVE — tablette  ≤ 900px
+   ============================================ */
+@media (max-width: 900px) {
+  /* Navbar */
+  .nav-desktop { display: none !important; }
+  .nav-burger  { display: flex !important; }
+
+  /* Galerie masonry */
+  .galerie-columns { columns: 2; }
+}
+
+/* ============================================
+   RESPONSIVE — tablette portrait  ≤ 768px
+   ============================================ */
+@media (max-width: 768px) {
+  /* Section padding */
+  .section-pad {
+    padding: 4rem 1.5rem;
+  }
+
+  /* Histoire */
+  .histoire-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .histoire-img {
+    height: 380px;
+  }
+
+  /* Le border déco se cache sur mobile pour éviter le débordement */
+  .histoire-border {
+    display: none;
+  }
+
+  /* Réservation */
+  .resa-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .resa-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .resa-row-top {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Contact */
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-left-pad {
+    padding: 3rem 1.5rem;
+  }
+
+  .contact-map {
+    min-height: 320px;
+  }
+
+  /* Footer */
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* ============================================
+   RESPONSIVE — mobile  ≤ 640px
+   ============================================ */
+@media (max-width: 640px) {
+  /* Section padding */
+  .section-pad {
+    padding: 3.5rem 1.25rem;
+  }
+
+  /* Histoire */
+  .histoire-img {
+    height: 300px;
+  }
+
+  /* Menu */
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-tabs {
+    gap: 1.5rem;
+  }
+
+  /* Galerie */
+  .galerie-columns { columns: 1; }
+
+  .galerie-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  /* Réservation */
+  .resa-row-top {
+    grid-template-columns: 1fr;
+  }
+
+  .resa-row-contact {
+    grid-template-columns: 1fr;
+  }
+
+  .resa-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  /* Footer bottom wrapping */
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .footer-legal {
+    gap: 1.25rem;
+  }
+}
+
+/* ============================================
+   RESPONSIVE — petit mobile  ≤ 480px
+   ============================================ */
+@media (max-width: 480px) {
+  .section-pad {
+    padding: 3rem 1rem;
+  }
+
+  /* Boutons CTA hero pleine largeur */
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta-group .btn-outline-cream,
+  .hero-cta-group .btn-terracotta {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Menu midi */
+  .menu-midi {
+    padding: 1.25rem 1rem;
+  }
+
+  /* Contact map réduit */
+  .contact-map {
+    min-height: 260px;
+  }
+}
