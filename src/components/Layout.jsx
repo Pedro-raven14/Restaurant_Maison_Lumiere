@@ -32,7 +32,7 @@ export default function Layout() {
       <footer className="footer">
         <div className="wrap">
           <p className="logo">Maison <em>Lumière</em></p>
-          <span>Restaurant fictif, projet de portfolio</span>
+          <span>Site fictif, réalisé pour un portfolio. Le restaurant, les personnes, les prix et les coordonnées sont inventés.</span>
           <Link to="/mentions-legales">Mentions légales</Link>
           <a href="https://pedro-akpaoka.vercel.app">Voir le portfolio</a>
         </div>
