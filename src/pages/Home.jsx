@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
 import Galerie from '../components/Galerie'
+import Photo from '../components/Photo'
 import Reservation from '../components/Reservation'
-import hero from '../assets/hero.jpg'
-import chef from '../assets/chef.jpg'
 
 const CARTE = [
   ['Entrées', [
@@ -30,19 +29,19 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="hero-txt">
-          <h1>L’art de recevoir, <em>à la lyonnaise</em></h1>
+          <h1><span>L’art de recevoir,</span> <em>à la lyonnaise</em></h1>
           <p>Une carte courte, des produits de saison et une trentaine de couverts, sur la Presqu’île depuis 2018.</p>
           <div className="actions">
             <Link to="/#reservation" className="btn">Réserver une table</Link>
             <Link to="/#carte" className="lien">Lire la carte</Link>
           </div>
         </div>
-        <img src={hero} alt="Filet de poisson doré sur un risotto, à la lueur des bougies" fetchPriority="high" />
+        <Photo nom="hero" alt="Filet de poisson doré sur un risotto, à la lueur des bougies" sizes="(min-width: 861px) 80vw, 130vw" prioritaire />
       </section>
 
       <section id="maison" className="bloc">
         <div className="wrap maison">
-          <img src={chef} alt="Thomas Beaumont dans sa cuisine" loading="lazy" />
+          <Photo nom="chef" alt="Thomas Beaumont dans sa cuisine" sizes="(min-width: 861px) 32rem, 100vw" data-anim />
           <div>
             <h2>Une table de partage, <em>entre Rhône et Méditerranée</em></h2>
             <p>La maison est née de deux passions : les produits du terroir lyonnais et les voyages au bord de la Méditerranée. On y cuisine peu de plats, mais on les cuisine en entier, du bouillon à la glace.</p>
@@ -58,7 +57,7 @@ export default function Home() {
             <h2>La carte</h2>
             <p>Menu du midi, entrée, plat et dessert : <strong>32 €</strong></p>
           </div>
-          <div className="colonnes">
+          <div className="colonnes" data-anim>
             {CARTE.map(([titre, plats]) => (
               <div key={titre}>
                 <h3>{titre}</h3>

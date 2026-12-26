@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Link, Outlet, ScrollRestoration } from 'react-router-dom'
+import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
+import { useApparition } from '../useApparition'
 
 const LIENS = [
   ['/#maison', 'La maison'],
@@ -10,6 +11,7 @@ const LIENS = [
 ]
 
 export default function Layout() {
+  useApparition(useLocation().pathname)
   const [ouvert, setOuvert] = useState(false)
   const fermer = () => setOuvert(false)
   return (
