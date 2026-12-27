@@ -9,12 +9,12 @@
   --or: #e3b872;
   --encre: #1f2822;
   --gris: #5c6058;
-  --titre: 'Cormorant Garamond', Georgia, serif;
+  --titre: 'Cormorant Garamond', 'Cormorant Garamond Repli', Georgia, serif;
 }
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-  body { background: var(--creme); color: var(--encre); font: 400 1.0625rem/1.65 'Lato', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { background: var(--creme); color: var(--encre); font: 400 1.0625rem/1.65 'Lato', 'Lato Repli', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   h1, h2, h3 { font-family: var(--titre); font-weight: 500; line-height: 1.04; letter-spacing: -.01em; text-wrap: balance; }
   h1 { font-size: clamp(3rem, 6.4vw, 6rem); }
   h2 { font-size: clamp(2.5rem, 5vw, 4.25rem); }
@@ -45,6 +45,7 @@
   .nav a:not(.btn):hover { color: var(--or); }
   .nav .btn { padding: .6rem 1.2rem; }
   .burger { display: none; padding: .6rem; margin-right: -.6rem; }
+  button svg { pointer-events: none; }
 
   .hero { display: grid; grid-template-columns: 1fr 1.1fr; min-height: min(calc(100svh - 4.75rem), 50rem); background: var(--foret); color: var(--creme); }
   .hero-txt { display: flex; flex-direction: column; justify-content: center; padding: 4rem clamp(1.25rem, 4vw, 4rem) 4rem max(1.25rem, calc((100vw - 78rem) / 2)); }
@@ -52,9 +53,9 @@
   .hero p { font-size: 1.2rem; margin-top: 2rem; max-width: 27rem; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 2.5rem; }
   .photo { display: block; overflow: hidden; background: #d9cdb8; }
-  .photo img { height: 100%; object-position: inherit; }
+  .photo img { height: 100%; object-position: var(--cadrage, 50% 50%); background: var(--cadrage, 50% 50%) / cover no-repeat; }
   .hero h1 > * { display: block; }
-  .hero > .photo { position: relative; height: 100%; min-height: 0; object-position: 60% 50%; background: #0f1512; }
+  .hero > .photo { position: relative; height: 100%; min-height: 0; --cadrage: 60% 50%; background: #0f1512; }
   /* Lueur de bougie posée sur la photo */
   .hero > .photo::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 72% 12%, rgb(255 176 84 / .42), transparent 55%); mix-blend-mode: screen; pointer-events: none; }
 
@@ -63,7 +64,7 @@
   .maison h2 em { color: var(--terre); }
   .maison p { margin-top: 1.5rem; max-width: 36rem; font-size: 1.125rem; }
   .maison .signe { font: italic 500 2rem/1.1 var(--titre); margin-top: 2.5rem; }
-  .signe span { display: block; font: 400 1rem/1.5 'Lato', sans-serif; color: var(--gris); margin-top: .35rem; }
+  .signe span { display: block; font: 400 1rem/1.5 'Lato', 'Lato Repli', sans-serif; color: var(--gris); margin-top: .35rem; }
 
   .carte { background: var(--foret); color: var(--creme); padding-block: 7rem; }
   .carte-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem 3rem; margin-bottom: 4rem; }
@@ -90,7 +91,7 @@
   .visionneuse { margin: auto; max-width: 94vw; background: var(--foret); color: var(--creme); }
   .visionneuse::backdrop { background: rgb(12 22 18 / .88); }
   .visionneuse .photo { background: none; }
-  .visionneuse .photo img { height: auto; width: auto; max-width: 100%; max-height: 80vh; margin-inline: auto; }
+  .visionneuse .photo img { height: auto; width: min(94vw, 80vh * var(--l) / var(--h), var(--l) * 1px); margin-inline: auto; }
   .visionneuse-bas { display: flex; align-items: center; gap: .5rem; padding: .5rem; }
   .visionneuse-bas p { flex: 1; text-align: center; }
   .visionneuse-bas button { padding: .65rem; cursor: pointer; }

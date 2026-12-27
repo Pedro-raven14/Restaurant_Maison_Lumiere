@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
+import { immediat } from '../immediat'
 import { useApparition } from '../useApparition'
 
 const LIENS = [
@@ -21,7 +22,7 @@ export default function Layout() {
       <header className="header">
         <div className="wrap header-in">
           <Link to="/" className="logo" onClick={fermer}>Maison <em>Lumière</em></Link>
-          <button className="burger" aria-expanded={ouvert} aria-controls="nav" aria-label={ouvert ? 'Fermer le menu' : 'Ouvrir le menu'} onClick={() => setOuvert(!ouvert)}>
+          <button className="burger" aria-expanded={ouvert} aria-controls="nav" aria-label={ouvert ? 'Fermer le menu' : 'Ouvrir le menu'} {...immediat(() => setOuvert((o) => !o))}>
             {ouvert ? <X /> : <Menu />}
           </button>
           <nav id="nav" className={ouvert ? 'nav open' : 'nav'}>

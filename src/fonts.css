@@ -26,3 +26,45 @@
   font-display: swap;
   src: url(./assets/fonts/lato-700.woff2) format('woff2');
 }
+
+/* Polices de secours, ajustées pour occuper la même place : le texte ne bouge pas quand la vraie arrive. */
+@font-face {
+  font-family: 'Cormorant Garamond Repli';
+  font-style: italic;
+  font-weight: 400 600;
+  src: local('Georgia Italic'), local('Georgia-Italic'), local('Noto Serif Italic'), local('NotoSerif-Italic');
+  size-adjust: 78.25%;
+  ascent-override: 117.58%;
+  descent-override: 37.06%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Cormorant Garamond Repli';
+  font-style: normal;
+  font-weight: 400 600;
+  src: local('Georgia'), local('Noto Serif');
+  size-adjust: 87.81%;
+  ascent-override: 104.77%;
+  descent-override: 33.02%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Lato Repli';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Arial'), local('ArialMT'), local('Roboto');
+  size-adjust: 95.45%;
+  ascent-override: 103.72%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Lato Repli';
+  font-style: normal;
+  font-weight: 700;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 90.99%;
+  ascent-override: 108.8%;
+  descent-override: 23.08%;
+  line-gap-override: 0%;
+}

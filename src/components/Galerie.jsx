@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { immediat } from '../immediat'
+import { precharger } from '../photos'
 import Photo from './Photo'
 
 const PHOTOS = [
@@ -11,11 +13,16 @@ const PHOTOS = [
   { nom: 'g-produits', alt: 'Tomates, figues et herbes du marché' },
 ]
 
+const autour = (n, pas) => (n + pas + PHOTOS.length) % PHOTOS.length
+const anticiper = (n) => precharger(PHOTOS[n].nom)
+
 export default function Galerie() {
   const dialogue = useRef(null)
   const [i, setI] = useState(0)
-  const ouvrir = (n) => { setI(n); dialogue.current.showModal() }
-  const aller = (pas) => setI((n) => (n + pas + PHOTOS.length) % PHOTOS.length)
+  /* Les deux photos voisines se chargent d’avance : on passe de l’une à l’autre sans attendre. */
+  const montrer = (n) => { setI(n); anticiper(autour(n, 1)); anticiper(autour(n, -1)) }
+  const ouvrir = (n) => { montrer(n); dialogue.current.showModal() }
+  const aller = (pas) => montrer(autour(i, pas))
 
   return (
     <section id="galerie" className="bloc">
@@ -23,7 +30,7 @@ export default function Galerie() {
         <h2>Instants <em>de table</em></h2>
         <div className="mosaique" data-anim>
           {PHOTOS.map((p, n) => (
-            <button key={p.nom} onClick={() => ouvrir(n)} aria-label={`Agrandir : ${p.alt}`}>
+            <button key={p.nom} onPointerEnter={() => anticiper(n)} onFocus={() => anticiper(n)} onClick={() => ouvrir(n)} aria-label={`Agrandir : ${p.alt}`}>
               <Photo nom={p.nom} alt="" sizes="(min-width: 861px) 42vw, 60vw" />
               <span className="legende" aria-hidden="true">{p.alt}</span>
             </button>
@@ -39,9 +46,9 @@ export default function Galerie() {
       >
         <Photo key={i} nom={PHOTOS[i].nom} alt={PHOTOS[i].alt} />
         <div className="visionneuse-bas">
-          <button onClick={() => aller(-1)} aria-label="Photo précédente"><ChevronLeft /></button>
+          <button {...immediat(() => aller(-1))} aria-label="Photo précédente"><ChevronLeft /></button>
           <p>{PHOTOS[i].alt}</p>
-          <button onClick={() => aller(1)} aria-label="Photo suivante"><ChevronRight /></button>
+          <button {...immediat(() => aller(1))} aria-label="Photo suivante"><ChevronRight /></button>
           <button onClick={() => dialogue.current.close()} aria-label="Fermer"><X /></button>
         </div>
       </dialog>
