@@ -2,7 +2,7 @@
 
 Site vitrine d'un restaurant bistronomique à Lyon.
 
-https://sites-vitrines-murex.vercel.app
+https://demo-maison-lumiere.pages.dev
 
 > Site fictif, réalisé pour mon portfolio.
 
